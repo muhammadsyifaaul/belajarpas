@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BelajarPas - Kuis Gaya Belajar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <div class="card">
+      <!-- Screen 1: Intro -->
+      <section id="screen-intro" class="screen is-active" aria-labelledby="intro-title">
+        <div class="brand-badge">BelajarPas</div>
+        <h1 id="intro-title" class="intro-title">Kuis Gaya Belajar</h1>
+        <p class="intro-desc">
+          Temukan cara belajar yang paling pas buat kamu dalam 2 menit supaya belajar nggak lagi kerasa berat!
+        </p>
+        <div class="intro-meta">
+          <span>8 pertanyaan singkat</span>
+          <span aria-hidden="true">&bull;</span>
+          <span>Cocok untuk SMA &amp; Mahasiswa</span>
+        </div>
+        <button type="button" id="btn-start" class="btn btn-primary btn-block">
+          Mulai Kuis
+        </button>
+      </section>
+
+      <!-- Screen 2: Quiz -->
+      <section id="screen-quiz" class="screen" aria-labelledby="question-text" hidden>
+        <div class="quiz-header">
+          <div class="quiz-counter-row">
+            <span id="question-counter" class="quiz-counter">Soal 1 dari 8</span>
+            <span id="progress-percent" class="quiz-percent">13%</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Progres kuis"
+            aria-valuemin="1"
+            aria-valuemax="8"
+            aria-valuenow="1"
+            id="progress-bar-track"
+          >
+            <div id="progress-bar-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+
+        <div id="options-list" class="options-list" role="radiogroup" aria-labelledby="question-text"></div>
+
+        <div class="quiz-nav">
+          <button type="button" id="btn-prev" class="btn btn-secondary">
+            Kembali
+          </button>
+          <button type="button" id="btn-next" class="btn btn-primary" disabled>
+            Lanjut
+          </button>
+        </div>
+      </section>
+
+      <!-- Screen 3: Dummy Lead Form -->
+      <section id="screen-form" class="screen" aria-labelledby="form-title" hidden>
+        <div class="brand-badge">Selangkah Lagi</div>
+        <h2 id="form-title" class="section-title">Mau lihat hasil gaya belajarmu?</h2>
+        <p class="section-subtitle">
+          Isi nama panggilan dan email kamu dulu ya sebelum hasil kuisnya muncul.
+        </p>
+
+        <form id="lead-form" class="lead-form" novalidate>
+          <div class="form-group">
+            <label for="input-name" class="form-label">Nama Lengkap / Panggilan</label>
+            <input
+              type="text"
+              id="input-name"
+              name="name"
+              class="form-input"
+              placeholder="Contoh: Dira"
+              autocomplete="name"
+            >
+            <p id="error-name" class="form-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="input-email" class="form-label">Email</label>
+            <input
+              type="email"
+              id="input-email"
+              name="email"
+              class="form-input"
+              placeholder="Contoh: dira@email.com"
+              autocomplete="email"
+            >
+            <p id="error-email" class="form-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <p class="form-note">
+            Catatan: Ini hanya simulasi demo. Data tidak dikirim atau disimpan ke mana pun.
+          </p>
+
+          <div class="quiz-nav">
+            <button type="button" id="btn-back-to-quiz" class="btn btn-secondary">
+              Kembali
+            </button>
+            <button type="submit" id="btn-submit-form" class="btn btn-primary">
+              Lihat Hasil
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Screen 4: Result -->
+      <section id="screen-result" class="screen" aria-labelledby="result-greeting" hidden>
+        <div class="brand-badge">Hasil Kuis Kamu</div>
+        <h2 id="result-greeting" class="section-title"></h2>
+        <p id="result-summary-label" class="result-summary-label"></p>
+
+        <div id="dominant-styles-container" class="dominant-styles"></div>
+
+        <div class="breakdown-card">
+          <h3 class="breakdown-title">Persentase Gaya Belajarmu</h3>
+          <div id="breakdown-list" class="breakdown-list"></div>
+        </div>
+
+        <button type="button" id="btn-restart" class="btn btn-primary btn-block">
+          Ulangi Kuis
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
